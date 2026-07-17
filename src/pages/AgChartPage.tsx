@@ -30,7 +30,29 @@ ModuleRegistry.registerModules([AllCommunityModule]);
 
 export default function AgChartPage() {
   const pieOptions: AgChartOptions = {
-    // TO DO
+    data: chartData,
+    title: {
+      text: "Product Categories",
+    },
+    legend: {
+      position: "bottom",
+    },
+    tooltip: {
+      enabled: true,
+    },
+    series: [
+      {
+        type: "pie",
+        angleKey: "value",
+        calloutLabelKey: "category",
+        calloutLabel: {
+          visible: true,
+        },
+        tooltip: {
+          enabled: true,
+        },
+      },
+    ],
   };
 
   return (

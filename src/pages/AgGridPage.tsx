@@ -25,11 +25,11 @@ ModuleRegistry.registerModules([AllCommunityModule]);
 
 const columnDefs: ColDef[] = [
   { field: "id", headerName: "ID" },
-  { field: "name", headerName: "Product Name" },
-  { field: "category", headerName: "Category" },
-  { field: "price", headerName: "Price" },
-  { field: "quantity", headerName: "Qty" },
-  { field: "inStock", headerName: "In Stock" },
+  { field: "name", headerName: "Product Name", sortable: true, filter: false },
+  { field: "category", headerName: "Category", filter: true, sortable: false },
+  { field: "price", headerName: "Price", sortable: true, filter: false },
+  { field: "quantity", headerName: "Qty", sortable: false, filter: false },
+  { field: "inStock", headerName: "In Stock", sortable: false, filter: false },
 ];
 
 export default function AgGridPage() {
@@ -40,6 +40,8 @@ export default function AgGridPage() {
         <AgGridReact
           rowData={products}
           columnDefs={columnDefs}
+          pagination={true}
+          paginationPageSize={10}
         />
       </div>
     </div>
